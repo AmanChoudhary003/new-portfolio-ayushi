@@ -1,0 +1,2 @@
+# MP4 files tracked directly in Git (not LFS) so Vercel serves real binaries
+
