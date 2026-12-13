@@ -1,17 +1,17 @@
-'use client';
+"use client";
 
-import React, { useEffect, useRef } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
-import { Instrument_Serif } from 'next/font/google';
-import AnimatedHeading from '@/components/AnimatedHeading';
-import type { CSSPropertiesWithVars } from '@/types/css';
+import React, { useEffect, useRef } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { Instrument_Serif } from "next/font/google";
+import AnimatedHeading from "@/components/AnimatedHeading";
+import type { CSSPropertiesWithVars } from "@/types/css";
 
 const instrumentSerif = Instrument_Serif({
-  weight: '400',
-  style: ['italic'],
-  subsets: ['latin'],
-  display: 'swap',
+  weight: "400",
+  style: ["italic"],
+  subsets: ["latin"],
+  display: "swap",
 });
 
 export interface WorkCardItem {
@@ -23,26 +23,27 @@ export interface WorkCardItem {
 
 export const WORK_CARDS_DATA: WorkCardItem[] = [
   {
-    id: 'work-1',
-    src: '/images/work/work-1.jpg',
-    alt: 'Blog-Sphere magazine cover design — The Voice of Modern Creators',
-    href: '/casestudy/synctrip',
+    id: "work-1",
+    src: "/images/work/work-1.jpg",
+    alt: "Blog-Sphere magazine cover design — The Voice of Modern Creators",
+    href: "/casestudy/synctrip",
   },
   {
-    id: 'work-2',
-    src: '/images/work/work-2.jpg',
-    alt: 'Gourmet Food & Life magazine editorial cover design',
+    id: "work-2",
+    src: "/images/work/work-2.jpg",
+    alt: "Gourmet Food & Life magazine editorial cover design",
     href: undefined,
   },
   {
-    id: 'work-3',
-    src: '/images/work/work-3.jpg',
-    alt: 'Kantara marketing campaign and film poster design',
+    id: "work-3",
+    src: "/images/work/work-3.jpg",
+    alt: "Kantara marketing campaign and film poster design",
     href: undefined,
   },
 ];
 
-const isVideoSrc = (src: string): boolean => /\.(mp4|webm|mov)(\?.*)?$/i.test(src);
+const isVideoSrc = (src: string): boolean =>
+  /\.(mp4|webm|mov)(\?.*)?$/i.test(src);
 
 function WorkCardVideo({ src, ariaLabel }: { src: string; ariaLabel: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -53,8 +54,8 @@ function WorkCardVideo({ src, ariaLabel }: { src: string; ariaLabel: string }) {
 
     video.muted = true;
     const reduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (reduced) {
       video.loop = false;
@@ -62,7 +63,7 @@ function WorkCardVideo({ src, ariaLabel }: { src: string; ariaLabel: string }) {
       return undefined;
     }
 
-    if (typeof IntersectionObserver === 'undefined') {
+    if (typeof IntersectionObserver === "undefined") {
       video.play().catch(() => {});
       return undefined;
     }
@@ -77,7 +78,7 @@ function WorkCardVideo({ src, ariaLabel }: { src: string; ariaLabel: string }) {
           }
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.2 },
     );
 
     observer.observe(video);
@@ -102,9 +103,11 @@ export interface MyWorkAppsProps {
   cards?: WorkCardItem[];
 }
 
-export default function MyWorkApps({ cards = WORK_CARDS_DATA }: MyWorkAppsProps) {
+export default function MyWorkApps({
+  cards = WORK_CARDS_DATA,
+}: MyWorkAppsProps) {
   const sectionStyle: CSSPropertiesWithVars = {
-    '--font-instrument-serif': instrumentSerif.style.fontFamily,
+    "--font-instrument-serif": instrumentSerif.style.fontFamily,
   };
 
   return (
@@ -120,21 +123,36 @@ export default function MyWorkApps({ cards = WORK_CARDS_DATA }: MyWorkAppsProps)
           <AnimatedHeading
             as="h2"
             segments={[
-              { text: 'Work that ', fontClass: '', colorClass: '', hoverClass: 'ah-hover-purple' },
-              { text: 'actually ', fontClass: 'mw-serif-accent', colorClass: '', hoverClass: 'ah-hover-slate' },
-              { text: 'shines.', fontClass: '', colorClass: '', hoverClass: 'ah-hover-purple' },
+              {
+                text: "Work that ",
+                fontClass: "",
+                colorClass: "",
+                hoverClass: "ah-hover-purple",
+              },
+              {
+                text: "actually ",
+                fontClass: "mw-serif-accent",
+                colorClass: "",
+                hoverClass: "ah-hover-slate",
+              },
+              {
+                text: "shines.",
+                fontClass: "",
+                colorClass: "",
+                hoverClass: "ah-hover-purple",
+              },
             ]}
             threshold={0.35}
             className="mw-h2"
           />
         </div>
 
-        <ul className="mw-cards-list">
+        <ul className="mw-cards-list ">
           {cards.map((card, idx) => {
             const hasMedia = Boolean(card.src);
             const isVideo = hasMedia && isVideoSrc(card.src);
             const CardContent = (
-              <div className="mw-card-inner">
+              <div className="mw-card-inner h-80  ">
                 {isVideo ? (
                   <WorkCardVideo
                     src={card.src}

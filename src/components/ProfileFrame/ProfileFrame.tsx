@@ -139,7 +139,7 @@ export interface ProfileFrameProps {
 }
 
 export default function ProfileFrame({
-  frameSrc = '/Group 57.svg',
+  frameSrc = '/aashu.png',
   photoSrc,
   className = '',
 }: ProfileFrameProps) {

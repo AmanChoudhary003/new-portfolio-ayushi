@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { useState, useEffect, useCallback, useRef } from 'react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { getLenis } from './SmoothScroll';
+import { useState, useEffect, useCallback, useRef } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { getLenis } from "./SmoothScroll";
 
 interface ServiceItem {
   title: string;
@@ -12,51 +12,51 @@ interface ServiceItem {
 }
 
 const NAV_LINK_CLASS =
-  'navbar-link clickable text-[15px] leading-[1.5] tracking-normal [font-family:var(--font-outfit),Outfit,sans-serif]';
+  "navbar-link clickable text-[15px] leading-[1.5] tracking-normal [font-family:var(--font-outfit),Outfit,sans-serif]";
 
 const SERVICE_ITEMS: ServiceItem[] = [
   {
-    title: 'Design & edit',
-    desc: 'Marketing & social assets',
-    href: '/service/edits',
+    title: "Design & edit",
+    desc: "Marketing & social assets",
+    href: "/service/edits",
   },
   {
-    title: 'Branding & strategy',
-    desc: 'Visual identity & positioning',
-    href: '/service/branding',
+    title: "Branding & strategy",
+    desc: "Visual identity & positioning",
+    href: "/service/branding",
   },
   {
-    title: 'Digital marketing',
-    desc: 'Ads, content & funnels',
-    href: '/service/digital-marketing',
+    title: "Digital marketing",
+    desc: "Ads, content & funnels",
+    href: "/service/digital-marketing",
   },
   {
-    title: 'Apps & websites',
-    desc: 'Web & app experiences',
-    href: '/service/uiuxdesign',
+    title: "UI/UX",
+    desc: "Apps and websites",
+    href: "/service/uiuxdesign",
   },
 ];
 
 const CASE_STUDY_ITEMS: readonly ServiceItem[] = [
   {
-    title: 'Aashidesignz',
-    desc: 'Pitch deck case study',
-    href: '/casestudy/aashidesignz',
+    title: "Aashidesignz",
+    desc: "Pitch deck case study",
+    href: "/casestudy/aashidesignz",
   },
   {
-    title: 'Dot Visible',
-    desc: 'Brand identity & digital',
-    href: '/casestudy/dotvisible',
+    title: "Dot Visible",
+    desc: "Brand identity & digital",
+    href: "/casestudy/dotvisible",
   },
   {
-    title: 'Synctrip',
-    desc: 'Product design & branding',
-    href: '/casestudy/synctrip',
+    title: "Synctrip",
+    desc: "Product design & branding",
+    href: "/casestudy/synctrip",
   },
   {
-    title: 'Designer to God',
-    desc: 'Speculative UX case study',
-    href: '/casestudy/designer-to-god',
+    title: "Designer to God",
+    desc: "Speculative UX case study",
+    href: "/casestudy/designer-to-god",
   },
 ] as const;
 
@@ -70,7 +70,9 @@ export default function Header() {
   const pathname = usePathname();
   const [prevPathname, setPrevPathname] = useState(pathname);
   const dropdownTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const caseStudiesTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const caseStudiesTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(
+    null,
+  );
   const dropdownItemRef = useRef<HTMLLIElement | null>(null);
   const caseStudiesItemRef = useRef<HTMLLIElement | null>(null);
   const triggerBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -79,12 +81,12 @@ export default function Header() {
   const caseStudiesMenuRef = useRef<HTMLDivElement | null>(null);
 
   const isServicesActive =
-    pathname === '/services' ||
-    pathname.startsWith('/services/') ||
-    pathname.startsWith('/service');
+    pathname === "/services" ||
+    pathname.startsWith("/services/") ||
+    pathname.startsWith("/service");
 
   const isCaseStudiesActive =
-    pathname === '/casestudy' || pathname.startsWith('/casestudy/');
+    pathname === "/casestudy" || pathname.startsWith("/casestudy/");
 
   // Close menu and dropdown when route changes
   if (prevPathname !== pathname) {
@@ -101,10 +103,10 @@ export default function Header() {
   // Ensure clean light theme state
   useEffect(() => {
     try {
-      localStorage.removeItem('theme');
+      localStorage.removeItem("theme");
     } catch {}
-    document.documentElement.removeAttribute('data-theme');
-    document.body.removeAttribute('data-theme');
+    document.documentElement.removeAttribute("data-theme");
+    document.body.removeAttribute("data-theme");
   }, []);
 
   // Track scroll position for subtle background opacity adjustment
@@ -113,9 +115,9 @@ export default function Header() {
       setScrolled(window.scrollY > 20);
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   // Close mobile menu callback
@@ -134,12 +136,12 @@ export default function Header() {
   // Close menu on Escape key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === "Escape") {
         closeMenu();
       }
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [closeMenu]);
 
   // Safely pair Lenis stop / start with mobile menu open / close state
@@ -147,15 +149,15 @@ export default function Header() {
     const lenis = getLenis();
     if (isOpen) {
       if (lenis) lenis.stop();
-      document.body.classList.add('menu-open');
+      document.body.classList.add("menu-open");
     } else {
       if (lenis) lenis.start();
-      document.body.classList.remove('menu-open');
+      document.body.classList.remove("menu-open");
     }
 
     return () => {
       if (lenis) lenis.start();
-      document.body.classList.remove('menu-open');
+      document.body.classList.remove("menu-open");
     };
   }, [isOpen]);
 
@@ -182,7 +184,7 @@ export default function Header() {
     };
 
     const handleEscKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === "Escape") {
         e.stopPropagation();
         if (servicesOpen) {
           setServicesOpen(false);
@@ -195,14 +197,14 @@ export default function Header() {
       }
     };
 
-    document.addEventListener('mousedown', handlePointerDown);
-    document.addEventListener('touchstart', handlePointerDown);
-    document.addEventListener('keydown', handleEscKey);
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("touchstart", handlePointerDown);
+    document.addEventListener("keydown", handleEscKey);
 
     return () => {
-      document.removeEventListener('mousedown', handlePointerDown);
-      document.removeEventListener('touchstart', handlePointerDown);
-      document.removeEventListener('keydown', handleEscKey);
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("touchstart", handlePointerDown);
+      document.removeEventListener("keydown", handleEscKey);
     };
   }, [servicesOpen, caseStudiesOpen]);
 
@@ -249,13 +251,14 @@ export default function Header() {
   };
 
   const handleTriggerKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
-    if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
+    if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") {
       if (!servicesOpen) {
         e.preventDefault();
         setCaseStudiesOpen(false);
         setServicesOpen(true);
         requestAnimationFrame(() => {
-          const firstLink = dropdownMenuRef.current?.querySelector<HTMLAnchorElement>('a');
+          const firstLink =
+            dropdownMenuRef.current?.querySelector<HTMLAnchorElement>("a");
           firstLink?.focus();
         });
       }
@@ -285,14 +288,17 @@ export default function Header() {
     setCaseStudiesOpen((prev) => !prev);
   };
 
-  const handleCaseStudiesKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
-    if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
+  const handleCaseStudiesKeyDown = (
+    e: React.KeyboardEvent<HTMLButtonElement>,
+  ) => {
+    if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") {
       if (!caseStudiesOpen) {
         e.preventDefault();
         setServicesOpen(false);
         setCaseStudiesOpen(true);
         requestAnimationFrame(() => {
-          const firstLink = caseStudiesMenuRef.current?.querySelector<HTMLAnchorElement>('a');
+          const firstLink =
+            caseStudiesMenuRef.current?.querySelector<HTMLAnchorElement>("a");
           firstLink?.focus();
         });
       }
@@ -302,7 +308,7 @@ export default function Header() {
   return (
     <>
       <header
-        className={`navbar ${isOpen ? 'open' : ''} ${scrolled ? 'scrolled' : ''}`}
+        className={`navbar ${isOpen ? "open" : ""} ${scrolled ? "scrolled" : ""}`}
         role="banner"
       >
         <div className="navbar-pill">
@@ -327,7 +333,7 @@ export default function Header() {
               <li>
                 <Link
                   href="/"
-                  className={`${NAV_LINK_CLASS} ${pathname === '/' ? 'active' : ''}`}
+                  className={`${NAV_LINK_CLASS} ${pathname === "/" ? "active" : ""}`}
                 >
                   Home
                 </Link>
@@ -337,7 +343,9 @@ export default function Header() {
                 <Link
                   href="/about"
                   className={`${NAV_LINK_CLASS} ${
-                    pathname === '/about' || pathname.startsWith('/about/') ? 'active' : ''
+                    pathname === "/about" || pathname.startsWith("/about/")
+                      ? "active"
+                      : ""
                   }`}
                 >
                   About
@@ -355,8 +363,8 @@ export default function Header() {
                   type="button"
                   ref={triggerBtnRef}
                   className={`${NAV_LINK_CLASS} navbar-dropdown-trigger ${
-                    isServicesActive ? 'active' : ''
-                  } ${servicesOpen ? 'dropdown-open' : ''}`}
+                    isServicesActive ? "active" : ""
+                  } ${servicesOpen ? "dropdown-open" : ""}`}
                   aria-haspopup="true"
                   aria-expanded={servicesOpen}
                   aria-controls="services-dropdown-menu"
@@ -365,7 +373,7 @@ export default function Header() {
                 >
                   <span>Services</span>
                   <svg
-                    className={`navbar-chevron ${servicesOpen ? 'rotated' : ''}`}
+                    className={`navbar-chevron ${servicesOpen ? "rotated" : ""}`}
                     viewBox="0 0 10 6"
                     fill="none"
                     aria-hidden="true"
@@ -383,7 +391,7 @@ export default function Header() {
                 <div
                   id="services-dropdown-menu"
                   ref={dropdownMenuRef}
-                  className={`navbar-dropdown-menu ${servicesOpen ? 'visible' : ''}`}
+                  className={`navbar-dropdown-menu ${servicesOpen ? "visible" : ""}`}
                   role="region"
                   aria-label="Services menu"
                 >
@@ -391,7 +399,7 @@ export default function Header() {
                   <Link
                     href="/services"
                     className={`navbar-dropdown-link navbar-dropdown-overview clickable ${
-                      pathname === '/services' ? 'active' : ''
+                      pathname === "/services" ? "active" : ""
                     }`}
                     onClick={() => setServicesOpen(false)}
                   >
@@ -410,12 +418,16 @@ export default function Header() {
                         <Link
                           href={item.href}
                           className={`navbar-dropdown-link navbar-dropdown-sublink clickable ${
-                            pathname === item.href ? 'active' : ''
+                            pathname === item.href ? "active" : ""
                           }`}
                           onClick={() => setServicesOpen(false)}
                         >
-                          <span className="dropdown-link-title">{item.title}</span>
-                          <span className="dropdown-link-desc">{item.desc}</span>
+                          <span className="dropdown-link-title">
+                            {item.title}
+                          </span>
+                          <span className="dropdown-link-desc">
+                            {item.desc}
+                          </span>
                         </Link>
                       </li>
                     ))}
@@ -434,8 +446,8 @@ export default function Header() {
                   type="button"
                   ref={caseStudiesBtnRef}
                   className={`${NAV_LINK_CLASS} navbar-dropdown-trigger whitespace-nowrap ${
-                    isCaseStudiesActive ? 'active' : ''
-                  } ${caseStudiesOpen ? 'dropdown-open' : ''}`}
+                    isCaseStudiesActive ? "active" : ""
+                  } ${caseStudiesOpen ? "dropdown-open" : ""}`}
                   aria-haspopup="true"
                   aria-expanded={caseStudiesOpen}
                   aria-controls="casestudies-dropdown-menu"
@@ -444,7 +456,7 @@ export default function Header() {
                 >
                   <span>Case Studies</span>
                   <svg
-                    className={`navbar-chevron ${caseStudiesOpen ? 'rotated' : ''}`}
+                    className={`navbar-chevron ${caseStudiesOpen ? "rotated" : ""}`}
                     viewBox="0 0 10 6"
                     fill="none"
                     aria-hidden="true"
@@ -462,7 +474,7 @@ export default function Header() {
                 <div
                   id="casestudies-dropdown-menu"
                   ref={caseStudiesMenuRef}
-                  className={`navbar-dropdown-menu ${caseStudiesOpen ? 'visible' : ''}`}
+                  className={`navbar-dropdown-menu ${caseStudiesOpen ? "visible" : ""}`}
                   role="region"
                   aria-label="Case Studies menu"
                 >
@@ -476,12 +488,16 @@ export default function Header() {
                         <Link
                           href={item.href}
                           className={`navbar-dropdown-link navbar-dropdown-sublink clickable ${
-                            pathname === item.href ? 'active' : ''
+                            pathname === item.href ? "active" : ""
                           }`}
                           onClick={() => setCaseStudiesOpen(false)}
                         >
-                          <span className="dropdown-link-title">{item.title}</span>
-                          <span className="dropdown-link-desc">{item.desc}</span>
+                          <span className="dropdown-link-title">
+                            {item.title}
+                          </span>
+                          <span className="dropdown-link-desc">
+                            {item.desc}
+                          </span>
                         </Link>
                       </li>
                     ))}
@@ -517,9 +533,11 @@ export default function Header() {
             {/* Mobile Hamburger Button */}
             <button
               type="button"
-              className={`navbar-hamburger clickable ${isOpen ? 'active' : ''}`}
+              className={`navbar-hamburger clickable ${isOpen ? "active" : ""}`}
               onClick={toggleMenu}
-              aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-label={
+                isOpen ? "Close navigation menu" : "Open navigation menu"
+              }
               aria-expanded={isOpen}
               aria-controls="navbar-mobile-drawer"
             >
@@ -533,13 +551,13 @@ export default function Header() {
         {/* Mobile Navigation Drawer */}
         <div
           id="navbar-mobile-drawer"
-          className={`navbar-mobile-drawer ${isOpen ? 'open' : ''}`}
+          className={`navbar-mobile-drawer ${isOpen ? "open" : ""}`}
           data-lenis-prevent="true"
         >
           <nav className="mobile-nav-links" aria-label="Mobile Navigation">
             <Link
               href="/"
-              className={`mobile-nav-link clickable ${pathname === '/' ? 'active' : ''}`}
+              className={`mobile-nav-link clickable ${pathname === "/" ? "active" : ""}`}
               onClick={closeMenu}
             >
               Home
@@ -548,7 +566,9 @@ export default function Header() {
             <Link
               href="/about"
               className={`mobile-nav-link clickable ${
-                pathname === '/about' || pathname.startsWith('/about/') ? 'active' : ''
+                pathname === "/about" || pathname.startsWith("/about/")
+                  ? "active"
+                  : ""
               }`}
               onClick={closeMenu}
             >
@@ -559,16 +579,16 @@ export default function Header() {
             <div className="mobile-services-group">
               <div
                 className={`mobile-services-row ${
-                  isServicesActive ? 'active' : ''
+                  isServicesActive ? "active" : ""
                 }`}
               >
                 <Link
                   href="/services"
                   className={`mobile-services-link clickable ${
-                    isServicesActive ? 'active' : ''
+                    isServicesActive ? "active" : ""
                   }`}
                   onClick={closeMenu}
-                  aria-current={isServicesActive ? 'page' : undefined}
+                  aria-current={isServicesActive ? "page" : undefined}
                 >
                   <span>Services</span>
                 </Link>
@@ -576,7 +596,7 @@ export default function Header() {
                 <button
                   type="button"
                   className={`mobile-services-arrow-btn clickable ${
-                    isServicesActive ? 'active' : ''
+                    isServicesActive ? "active" : ""
                   }`}
                   onClick={(e) => {
                     e.preventDefault();
@@ -588,7 +608,7 @@ export default function Header() {
                   aria-controls="mobile-services-dropdown"
                 >
                   <svg
-                    className={`mobile-chevron ${mobileServicesOpen ? 'rotated' : ''}`}
+                    className={`mobile-chevron ${mobileServicesOpen ? "rotated" : ""}`}
                     viewBox="0 0 10 6"
                     fill="none"
                     aria-hidden="true"
@@ -615,7 +635,7 @@ export default function Header() {
                       <Link
                         href={item.href}
                         className={`mobile-sublink clickable ${
-                          pathname === item.href ? 'active' : ''
+                          pathname === item.href ? "active" : ""
                         }`}
                         onClick={closeMenu}
                       >
@@ -631,13 +651,13 @@ export default function Header() {
             <div className="mobile-services-group">
               <div
                 className={`mobile-services-row ${
-                  isCaseStudiesActive ? 'active' : ''
+                  isCaseStudiesActive ? "active" : ""
                 }`}
               >
                 <button
                   type="button"
                   className={`mobile-services-link clickable text-left bg-transparent border-0 ${
-                    isCaseStudiesActive ? 'active' : ''
+                    isCaseStudiesActive ? "active" : ""
                   }`}
                   onClick={() => setMobileCaseStudiesOpen((prev) => !prev)}
                   aria-expanded={mobileCaseStudiesOpen}
@@ -649,7 +669,7 @@ export default function Header() {
                 <button
                   type="button"
                   className={`mobile-services-arrow-btn clickable ${
-                    isCaseStudiesActive ? 'active' : ''
+                    isCaseStudiesActive ? "active" : ""
                   }`}
                   onClick={(e) => {
                     e.preventDefault();
@@ -661,7 +681,7 @@ export default function Header() {
                   aria-controls="mobile-casestudies-dropdown"
                 >
                   <svg
-                    className={`mobile-chevron ${mobileCaseStudiesOpen ? 'rotated' : ''}`}
+                    className={`mobile-chevron ${mobileCaseStudiesOpen ? "rotated" : ""}`}
                     viewBox="0 0 10 6"
                     fill="none"
                     aria-hidden="true"
@@ -688,7 +708,7 @@ export default function Header() {
                       <Link
                         href={item.href}
                         className={`mobile-sublink clickable ${
-                          pathname === item.href ? 'active' : ''
+                          pathname === item.href ? "active" : ""
                         }`}
                         onClick={closeMenu}
                       >
@@ -702,7 +722,7 @@ export default function Header() {
 
             <Link
               href="/contact"
-              className={`mobile-nav-link clickable ${pathname === '/contact' ? 'active' : ''}`}
+              className={`mobile-nav-link clickable ${pathname === "/contact" ? "active" : ""}`}
               onClick={closeMenu}
             >
               Contact

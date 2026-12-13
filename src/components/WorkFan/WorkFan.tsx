@@ -188,7 +188,7 @@ export default function WorkFan() {
           })}
         </div>
 
-        <div className="mt-[26px] flex justify-center">
+        <div className="mt-0 flex justify-center">
           <Link
             href="/services"
             className="workfan-cta box-border inline-flex items-center justify-center rounded-full border-0 bg-[#F0FE8C] px-7 py-3 font-[family-name:var(--font-outfit),sans-serif] text-[15px] font-medium text-[#333943] no-underline shadow-[0_4px_14px_rgba(51,57,67,0.08)] hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(51,57,67,0.14)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#333943]"

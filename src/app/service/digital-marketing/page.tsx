@@ -414,7 +414,7 @@ export default function DigitalMarketingPage() {
             </div>
           }
           purpleFunnel={
-            <div className="aspect-square relative w-full max-w-[420px] md:max-w-none mx-auto">
+            <div className="-mt-2  sm:-mt-5 aspect-square relative w-full max-w-[420px] md:max-w-none mx-auto">
               <Image
                 src={PAGE_DATA.difference.funnels[1].src}
                 alt={PAGE_DATA.difference.funnels[1].alt}
