@@ -1,11 +1,17 @@
-'use client';
+"use client";
 
-import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
-import PageContainer from '@/components/PageContainer';
-import { OUTCOMES_DATA } from '@/constant/outcomes';
-import type { CSSPropertiesWithVars } from '@/types/css';
+import React, {
+  useState,
+  useRef,
+  useEffect,
+  useCallback,
+  useMemo,
+} from "react";
+import Link from "next/link";
+import Image from "next/image";
+import PageContainer from "@/components/PageContainer";
+import { OUTCOMES_DATA } from "@/constant/outcomes";
+import type { CSSPropertiesWithVars } from "@/types/css";
 
 interface OutcomeCardImage {
   readonly src: string;
@@ -13,35 +19,35 @@ interface OutcomeCardImage {
 }
 
 const OUTCOME_CARD_IMAGES = {
-  'brand-visibility': {
-    src: '/card-icon/brand-visibility.jpg',
-    alt: 'Brand visibility preview',
+  "brand-visibility": {
+    src: "/card-icon/brand-visibility.jpg",
+    alt: "Brand visibility preview",
   },
-  'audience-engagement': {
-    src: '/card-icon/audience-engagement.png',
-    alt: 'Audience engagement preview',
+  "audience-engagement": {
+    src: "/card-icon/audience-engagement.png",
+    alt: "Audience engagement preview",
   },
-  'business-growth': {
-    src: '/card-icon/business-growth.png',
-    alt: 'Business growth preview',
+  "business-growth": {
+    src: "/card-icon/business-growth.png",
+    alt: "Business growth preview",
   },
-  'market-presence': {
-    src: '/card-icon/market-presence.png',
-    alt: 'Market presence preview',
+  "market-presence": {
+    src: "/card-icon/market-presence.png",
+    alt: "Market presence preview",
   },
-  'customer-acquisition': {
-    src: '/card-icon/customer-acquisition.png',
-    alt: 'Customer acquisition preview',
+  "customer-acquisition": {
+    src: "/card-icon/customer-acquisition.png",
+    alt: "Customer acquisition preview",
   },
-  'brand-credibility': {
-    src: '/card-icon/brand-credibility.png',
-    alt: 'Brand credibility preview',
+  "brand-credibility": {
+    src: "/card-icon/brand-credibility.png",
+    alt: "Brand credibility preview",
   },
 } as const satisfies Record<string, OutcomeCardImage>;
 
 function UpRightArrow({
-  className = '',
-  stroke = 'currentColor',
+  className = "",
+  stroke = "currentColor",
   strokeWidth = 2,
   size = 20,
 }: {
@@ -109,8 +115,8 @@ export default function ServiceOutcomes() {
   const rafIdRef = useRef<number | null>(null);
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const isTouch = window.matchMedia('(hover: none)').matches;
+    if (typeof window !== "undefined") {
+      const isTouch = window.matchMedia("(hover: none)").matches;
       isTouchDeviceRef.current = isTouch;
       const rafId = requestAnimationFrame(() => setIsTouchDevice(isTouch));
       return () => cancelAnimationFrame(rafId);
@@ -125,7 +131,7 @@ export default function ServiceOutcomes() {
     const scrollX = window.scrollX || window.pageXOffset || 0;
     const scrollY = window.scrollY || window.pageYOffset || 0;
 
-    const rows = listRef.current.querySelectorAll<HTMLElement>('.outcomes-row');
+    const rows = listRef.current.querySelectorAll<HTMLElement>(".outcomes-row");
     let measuredColH = 71;
     let measuredActH = 104;
     if (rows.length >= 2) {
@@ -154,7 +160,7 @@ export default function ServiceOutcomes() {
     setBarGeometry((prev) =>
       prev.colH === measuredColH && prev.actH === measuredActH
         ? prev
-        : { colH: measuredColH, actH: measuredActH }
+        : { colH: measuredColH, actH: measuredActH },
     );
   }, []);
 
@@ -162,7 +168,7 @@ export default function ServiceOutcomes() {
     const rafId = requestAnimationFrame(updateGeometry);
 
     let ro: ResizeObserver | null = null;
-    if (typeof ResizeObserver !== 'undefined' && panelRef.current) {
+    if (typeof ResizeObserver !== "undefined" && panelRef.current) {
       ro = new ResizeObserver(() => {
         updateGeometry();
       });
@@ -183,8 +189,8 @@ export default function ServiceOutcomes() {
       }
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', updateGeometry, { passive: true });
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", updateGeometry, { passive: true });
 
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(updateGeometry);
@@ -193,14 +199,14 @@ export default function ServiceOutcomes() {
     return () => {
       cancelAnimationFrame(rafId);
       ro?.disconnect();
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', updateGeometry);
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", updateGeometry);
     };
   }, [updateGeometry]);
 
   useEffect(() => {
     const el = sectionRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return;
+    if (!el || typeof IntersectionObserver === "undefined") return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -221,7 +227,7 @@ export default function ServiceOutcomes() {
           updateGeometry();
         }
       },
-      { threshold: 0 }
+      { threshold: 0 },
     );
 
     observer.observe(el);
@@ -263,10 +269,17 @@ export default function ServiceOutcomes() {
       } else if (relY > curBottom + buffer) {
         const deltaH = actH - colH;
         const adjustedY = relY - deltaH;
-        targetIdx = Math.min(OUTCOMES_DATA.length - 1, Math.floor(adjustedY / colH));
+        targetIdx = Math.min(
+          OUTCOMES_DATA.length - 1,
+          Math.floor(adjustedY / colH),
+        );
       }
 
-      if (targetIdx !== curIdx && targetIdx >= 0 && targetIdx < OUTCOMES_DATA.length) {
+      if (
+        targetIdx !== curIdx &&
+        targetIdx >= 0 &&
+        targetIdx < OUTCOMES_DATA.length
+      ) {
         activeIndexRef.current = targetIdx;
         setActiveIndex(targetIdx);
       }
@@ -274,8 +287,15 @@ export default function ServiceOutcomes() {
 
     const colH = geom.colH;
     const actH = geom.actH;
-    const rowCenterY = (geom.listPageY - geom.panelPageY) + activeIndexRef.current * colH + actH / 2;
-    const mouseYFollow = Math.max(-12, Math.min(12, (relY - (activeIndexRef.current * colH + actH / 2)) * 0.15));
+    const rowCenterY =
+      geom.listPageY -
+      geom.panelPageY +
+      activeIndexRef.current * colH +
+      actH / 2;
+    const mouseYFollow = Math.max(
+      -12,
+      Math.min(12, (relY - (activeIndexRef.current * colH + actH / 2)) * 0.15),
+    );
     const targetY = rowCenterY + mouseYFollow;
 
     const cursorPanelX = pageX - geom.panelPageX;
@@ -303,7 +323,9 @@ export default function ServiceOutcomes() {
       Math.abs(targetY - newY) > 0.15 ||
       Math.abs(targetTilt - tiltRef.current) > 0.1;
     if ((isHoveredRef.current || isMoving) && isVisibleOnScreenRef.current) {
-      rafIdRef.current = requestAnimationFrame(() => updateCardPhysicsRef.current());
+      rafIdRef.current = requestAnimationFrame(() =>
+        updateCardPhysicsRef.current(),
+      );
     } else {
       rafIdRef.current = null;
     }
@@ -321,7 +343,11 @@ export default function ServiceOutcomes() {
 
   const handleListMouseMove = useCallback(
     (e: React.PointerEvent<HTMLDivElement>) => {
-      if (isTouchDeviceRef.current || (typeof window !== 'undefined' && window.innerWidth < 768)) return;
+      if (
+        isTouchDeviceRef.current ||
+        (typeof window !== "undefined" && window.innerWidth < 768)
+      )
+        return;
 
       if (leaveTimeoutRef.current) {
         clearTimeout(leaveTimeoutRef.current);
@@ -334,12 +360,16 @@ export default function ServiceOutcomes() {
 
       startRafIfNeeded();
     },
-    [startRafIfNeeded]
+    [startRafIfNeeded],
   );
 
   const handlePointerEnter = useCallback(
     (e: React.PointerEvent<HTMLDivElement>) => {
-      if (isTouchDeviceRef.current || (typeof window !== 'undefined' && window.innerWidth < 768)) return;
+      if (
+        isTouchDeviceRef.current ||
+        (typeof window !== "undefined" && window.innerWidth < 768)
+      )
+        return;
       setIsHovered(true);
       isHoveredRef.current = true;
 
@@ -356,16 +386,29 @@ export default function ServiceOutcomes() {
       const initX = e.pageX - geom.panelPageX;
       const colH = geom.colH;
       const actH = geom.actH;
-      const initY = (geom.listPageY - geom.panelPageY) + activeIndexRef.current * colH + actH / 2;
-      cardPosRef.current = { x: initX, y: initY, targetX: initX, targetY: initY };
+      const initY =
+        geom.listPageY -
+        geom.panelPageY +
+        activeIndexRef.current * colH +
+        actH / 2;
+      cardPosRef.current = {
+        x: initX,
+        y: initY,
+        targetX: initX,
+        targetY: initY,
+      };
 
       startRafIfNeeded();
     },
-    [startRafIfNeeded]
+    [startRafIfNeeded],
   );
 
   const handlePointerLeave = useCallback(() => {
-    if (isTouchDeviceRef.current || (typeof window !== 'undefined' && window.innerWidth < 768)) return;
+    if (
+      isTouchDeviceRef.current ||
+      (typeof window !== "undefined" && window.innerWidth < 768)
+    )
+      return;
     setIsHovered(false);
     isHoveredRef.current = false;
 
@@ -380,31 +423,39 @@ export default function ServiceOutcomes() {
     activeIndexRef.current = idx;
   };
 
-  const handleRowKeyDown = (e: React.KeyboardEvent<HTMLDivElement>, idx: number) => {
-    if (e.key === 'Enter' || e.key === ' ') {
+  const handleRowKeyDown = (
+    e: React.KeyboardEvent<HTMLDivElement>,
+    idx: number,
+  ) => {
+    if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       setActiveIndex(idx);
       activeIndexRef.current = idx;
-    } else if (e.key === 'ArrowDown') {
+    } else if (e.key === "ArrowDown") {
       e.preventDefault();
       const next = (idx + 1) % OUTCOMES_DATA.length;
       setActiveIndex(next);
       activeIndexRef.current = next;
-      const nextEl = listRef.current?.querySelectorAll<HTMLElement>('.outcomes-row')[next];
+      const nextEl =
+        listRef.current?.querySelectorAll<HTMLElement>(".outcomes-row")[next];
       nextEl?.focus();
-    } else if (e.key === 'ArrowUp') {
+    } else if (e.key === "ArrowUp") {
       e.preventDefault();
       const prev = (idx - 1 + OUTCOMES_DATA.length) % OUTCOMES_DATA.length;
       setActiveIndex(prev);
       activeIndexRef.current = prev;
-      const prevEl = listRef.current?.querySelectorAll<HTMLElement>('.outcomes-row')[prev];
+      const prevEl =
+        listRef.current?.querySelectorAll<HTMLElement>(".outcomes-row")[prev];
       prevEl?.focus();
     }
   };
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const entry = OUTCOME_CARD_IMAGES[OUTCOMES_DATA[activeIndex]?.id as keyof typeof OUTCOME_CARD_IMAGES];
+    if (typeof window !== "undefined") {
+      const entry =
+        OUTCOME_CARD_IMAGES[
+          OUTCOMES_DATA[activeIndex]?.id as keyof typeof OUTCOME_CARD_IMAGES
+        ];
       if (entry?.src) {
         const preImg = new window.Image();
         preImg.src = entry.src;
@@ -437,7 +488,7 @@ export default function ServiceOutcomes() {
       <div ref={panelRef} className="outcomes-panel w-full">
         <div
           ref={cardRef}
-          className={`outcomes-floating-card ${isHovered && !isTouchDevice ? 'is-visible' : ''}`}
+          className={`outcomes-floating-card ${isHovered && !isTouchDevice ? "is-visible" : ""}`}
           aria-hidden="true"
         >
           <div className="outcomes-card-placeholder" />
@@ -445,7 +496,9 @@ export default function ServiceOutcomes() {
             {OUTCOMES_DATA.map((item, idx) => {
               const isCardActive = idx === activeIndex;
               const imgData =
-                OUTCOME_CARD_IMAGES[item.id as keyof typeof OUTCOME_CARD_IMAGES];
+                OUTCOME_CARD_IMAGES[
+                  item.id as keyof typeof OUTCOME_CARD_IMAGES
+                ];
               return (
                 <Image
                   key={item.id}
@@ -457,7 +510,7 @@ export default function ServiceOutcomes() {
                   sizes="(min-width: 1024px) 20vw, 40vw"
                   aria-hidden={!isCardActive}
                   className={`object-cover transition-opacity duration-300 ease-out motion-reduce:transition-none pointer-events-none ${
-                    isCardActive ? 'opacity-100' : 'opacity-0'
+                    isCardActive ? "opacity-100" : "opacity-0"
                   }`}
                 />
               );
@@ -514,41 +567,57 @@ export default function ServiceOutcomes() {
               <React.Fragment key={item.id}>
                 {idx > 0 && (
                   <div
-                    className={`outcomes-divider ${hideDivider ? 'is-hidden' : ''}`}
+                    className={`outcomes-divider ${hideDivider ? "is-hidden" : ""}`}
                     aria-hidden="true"
                   />
                 )}
                 <div
-                  className={`outcomes-row ${isActive ? 'is-active' : ''}`}
+                  className={`outcomes-row ${isActive ? "is-active" : ""}`}
                   tabIndex={0}
                   role="listitem"
                   aria-expanded={isActive}
-                  aria-label={`${item.title}. ${isActive ? `Tags: ${item.pills.join(', ')}` : ''}`}
+                  aria-label={`${item.title}. ${isActive ? `Tags: ${item.pills.join(", ")}` : ""}`}
                   onClick={() => handleRowClick(idx)}
                   onKeyDown={(e) => handleRowKeyDown(e, idx)}
                 >
                   <div className="outcomes-row-left">
-                    <h3 className="outcomes-row-title">{item.title}</h3>
-                    <div className="outcomes-row-pills-wrapper">
-                      <div className="outcomes-row-pills-inner">
-                        {item.pills.map((pill, pIdx) => {
-                          const pillStyle: CSSPropertiesWithVars = { '--pill-idx': pIdx };
-                          return (
-                            <span key={pill} className="outcomes-pill" style={pillStyle}>
-                              {pill}
-                            </span>
-                          );
-                        })}
+                    <Link href={`/contact`}>
+                      <h3 className="outcomes-row-title">{item.title}</h3>
+                      <div className="outcomes-row-pills-wrapper">
+                        <div className="outcomes-row-pills-inner">
+                          {item.pills.map((pill, pIdx) => {
+                            const pillStyle: CSSPropertiesWithVars = {
+                              "--pill-idx": pIdx,
+                            };
+                            return (
+                              <span
+                                key={pill}
+                                className="outcomes-pill"
+                                style={pillStyle}
+                              >
+                                {pill}
+                              </span>
+                            );
+                          })}
+                        </div>
                       </div>
-                    </div>
+                    </Link>
                   </div>
 
                   <div className="outcomes-row-right">
                     <div className="outcomes-arrow-inactive" aria-hidden="true">
-                      <UpRightArrow size={24} stroke="#ffffff" strokeWidth={2.2} />
+                      <UpRightArrow
+                        size={24}
+                        stroke="#ffffff"
+                        strokeWidth={2.2}
+                      />
                     </div>
                     <div className="outcomes-arrow-active" aria-hidden="true">
-                      <UpRightArrow size={24} stroke="#333943" strokeWidth={2.4} />
+                      <UpRightArrow
+                        size={24}
+                        stroke="#333943"
+                        strokeWidth={2.4}
+                      />
                     </div>
                   </div>
                 </div>

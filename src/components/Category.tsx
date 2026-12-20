@@ -385,7 +385,7 @@ export default function Category({}: CategoryProps) {
   return (
     <div className="category">
       <h2 className="heading">WHAT I DO</h2>
-      <p className="headingPara">
+      <p className="headingPara mb-20!">
         I help brands define how they look, communicate, and show up in the
         world.
       </p>

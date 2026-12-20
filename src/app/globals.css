@@ -558,7 +558,7 @@
     content: "";
     position: absolute;
     top: 0;
-    width: 250px;
+    width: 50px;
     height: 100%;
     z-index: 2;
   }
@@ -7536,9 +7536,9 @@
       margin-bottom: 16px;
     }
 
-    .employee-bio p {
+    /* .employee-bio p {
       text-align: center !important;
-    }
+    } */
   }
 
   @media (max-width: 520px) {

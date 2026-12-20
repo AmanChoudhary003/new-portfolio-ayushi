@@ -75,11 +75,11 @@ export default function Home() {
               className="desktopHeroPortraitImg"
             />
           </div>
-          <div className="headerContainer2">
-            <p>
+          <div className="headerContainer2 text-start ">
+            <span>
               I work with startups and growing brands to create digital
               experiences that feel human and effortless.
-            </p>
+            </span>
             <Link
               href="/contact"
               className="w-fit contact clickable group relative isolate box-border gap-2 overflow-hidden px-5 pl-8 py-6 !rounded-full !border-0 !bg-[#A987E8]  text-white no-underline shadow-[0_4px_14px_rgba(0,0,0,0.25)] transition-[transform,box-shadow] duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(0,0,0,0.35)] active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9375D7] max-md:!mt-5 max-md:!h-auto max-md:!min-h-[44px] max-md:!px-5 max-md:!py-2.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
@@ -187,9 +187,7 @@ export default function Home() {
         </div>
         <h1>Trusted by Brands, Loved by Clients</h1>
         <p>
-          Hear directly from my
-          <span className="borderAnimate highLightedText"> Clients </span>
-          about the difference it made.
+          Hear directly from my <span className="borderAnimate highLightedText">Clients</span> about the difference it made.
         </p>
 
         <Slider />

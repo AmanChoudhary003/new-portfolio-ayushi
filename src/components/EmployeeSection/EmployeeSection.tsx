@@ -21,7 +21,7 @@ export default function EmployeeSection() {
             <h3 className="employee-name">Miss. Kitanu</h3>
             <span className="employee-role">(Chief Vibes Officer)</span>
           </div>
-          <div className="employee-bio">
+          <div className="employee-bio text-start!">
             <p>
               When I&apos;m not supervising nap schedules, I&apos;m the Chief Vibe Officer at <strong>Aashi Designz</strong>.
             </p>
