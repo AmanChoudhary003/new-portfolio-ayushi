@@ -1,8 +1,8 @@
-import React from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
-import PageContainer from '@/components/PageContainer';
-import Reveal from '@/components/Reveal';
+import React from "react";
+import Image from "next/image";
+import Link from "next/link";
+import PageContainer from "@/components/PageContainer";
+import Reveal from "@/components/Reveal";
 
 interface SectionNavItem {
   readonly num: string;
@@ -16,27 +16,27 @@ interface ContextCardItem {
 }
 
 const SECTION_NAV_ITEMS: readonly SectionNavItem[] = [
-  { num: '01', label: 'Context', href: '#context' },
-  { num: '02', label: 'Outcome', href: '#outcome' },
-  { num: '03', label: 'Key stages', href: '#key-stages' },
-  { num: '04', label: 'Final design', href: '#final-design' },
-  { num: '05', label: 'Impact', href: '#impact' },
-  { num: '06', label: 'Learnings & next steps', href: '#learnings' },
-  { num: '07', label: 'Contact', href: '#contact' },
+  { num: "01", label: "Context", href: "#context" },
+  { num: "02", label: "Outcome", href: "#outcome" },
+  { num: "03", label: "Key stages", href: "#key-stages" },
+  { num: "04", label: "Final design", href: "#final-design" },
+  { num: "05", label: "Impact", href: "#impact" },
+  { num: "06", label: "Learnings & next steps", href: "#learnings" },
+  { num: "07", label: "Contact", href: "#contact" },
 ] as const;
 
 const CONTEXT_CARDS: readonly ContextCardItem[] = [
   {
-    title: 'The goal',
-    body: 'Digitalise the new identity. Take our systems and strategies from offline marketing to online marketing.',
+    title: "The goal",
+    body: "Digitalise the new identity. Take our systems and strategies from offline marketing to online marketing.",
   },
   {
-    title: 'The catch',
-    body: 'An identity that looks great on a hoarding can disappear in a feed. It had to work at thumbnail size, on any background.',
+    title: "The catch",
+    body: "An identity that looks great on a hoarding can disappear in a feed. It had to work at thumbnail size, on any background.",
   },
   {
-    title: 'The brief to myself',
-    body: 'One mark you can spot mid-scroll. Simple enough to run everywhere, warm enough to remember.',
+    title: "The brief to myself",
+    body: "One mark you can spot mid-scroll. Simple enough to run everywhere, warm enough to remember.",
   },
 ] as const;
 
@@ -44,8 +44,8 @@ const CONTEXT_IMAGE: {
   readonly src: string;
   readonly alt: string;
 } = {
-  src: '/case-studies/dot-visible/context.jpg',
-  alt: 'Dot Visible poster mockup on a brick wall',
+  src: "/case-studies/dot-visible/context.jpg",
+  alt: "Dot Visible poster mockup on a brick wall",
 } as const;
 
 interface KeyStageItem {
@@ -54,84 +54,84 @@ interface KeyStageItem {
   readonly psychology: string;
   readonly strategy: string;
   readonly carded: boolean;
-  readonly visualSide: 'left' | 'right';
+  readonly visualSide: "left" | "right";
 }
 
 const KEY_STAGES: readonly KeyStageItem[] = [
   {
     num: 1,
-    title: 'Say it with a dot.',
+    title: "Say it with a dot.",
     psychology:
       "A visual pun is quick to get and fun to retell. What's easy to decode is easy to remember.",
     strategy:
-      'The name and the logo carry one idea, so every touchpoint repeats it for free.',
+      "The name and the logo carry one idea, so every touchpoint repeats it for free.",
     carded: true,
-    visualSide: 'left',
+    visualSide: "left",
   },
   {
     num: 2,
-    title: 'Keep it round.',
+    title: "Keep it round.",
     psychology:
-      'Circles feel friendly and complete. No sharp corners, so the brand feels approachable.',
+      "Circles feel friendly and complete. No sharp corners, so the brand feels approachable.",
     strategy:
-      'A circle crops cleanly into avatars, stickers and app icons, exactly where online lives.',
+      "A circle crops cleanly into avatars, stickers and app icons, exactly where online lives.",
     carded: true,
-    visualSide: 'right',
+    visualSide: "right",
   },
   {
     num: 3,
-    title: 'Flat dot to ball.',
+    title: "Flat dot to ball.",
     psychology:
       "Depth reads as real and a little premium. A ball feels like it's about to move, and moving things get noticed.",
     strategy:
-      'Plain solid dots look like punctuation. The gradient makes it a character you can animate later.',
+      "Plain solid dots look like punctuation. The gradient makes it a character you can animate later.",
     carded: false,
-    visualSide: 'left',
+    visualSide: "left",
   },
   {
     num: 4,
-    title: 'No single color. On purpose.',
+    title: "No single color. On purpose.",
     psychology:
       "Warm oranges say energy and confidence. A hit of purple adds depth, so we don't look like every other orange brand.",
     strategy:
-      'A gradient adapts to any screen, post or banner. One system, endless layouts.',
+      "A gradient adapts to any screen, post or banner. One system, endless layouts.",
     carded: true,
-    visualSide: 'right',
+    visualSide: "right",
   },
   {
     num: 5,
-    title: 'Two fonts, zero fuss.',
+    title: "Two fonts, zero fuss.",
     psychology:
-      'Round, bold shapes echo the ball and feel friendly. Clean body text feels honest.',
+      "Round, bold shapes echo the ball and feel friendly. Clean body text feels honest.",
     strategy:
       "Both stay legible at small sizes on phones, which is where we're headed.",
     carded: false,
-    visualSide: 'left',
+    visualSide: "left",
   },
   {
     num: 6,
-    title: 'Sound like it looks.',
+    title: "Sound like it looks.",
     psychology:
-      'People trust brands that sound the same everywhere. Short, plain words feel honest.',
+      "People trust brands that sound the same everywhere. Short, plain words feel honest.",
     strategy:
-      'One voice means any teammate can write a post that still sounds like us.',
+      "One voice means any teammate can write a post that still sounds like us.",
     carded: false,
-    visualSide: 'right',
+    visualSide: "right",
   },
 ] as const;
 
 const OUTCOME_CARDS: readonly ContextCardItem[] = [
   {
-    title: 'A logo with a joke in it',
-    body: '“Dot” became an actual dot. Name and mark are the same idea.',
+    title: "A logo with a joke in it",
+    body: "“Dot” became an actual dot. Name and mark are the same idea.",
   },
   {
-    title: 'A system, not a color',
-    body: 'The gradient is the brand color. The rest of the palette comes from its stops.',
+    title: "A system, not a color",
+    body: "The gradient is the brand color. The rest of the palette comes from its stops.",
   },
   {
-    title: 'Digital-ready',
-    body: 'Works as a wordmark, a logomark, an avatar, a favicon and a sticker.',
+    title: "Digital-ready",
+    body: "Works as a wordmark, a logomark, an avatar, a favicon and a sticker.",
   },
 ] as const;
 
@@ -143,97 +143,97 @@ interface ConceptCard {
 }
 
 const CONCEPT_EXPLORATIONS: readonly ConceptCard[] = [
-  { id: 'flat-dot', label: 'flat dot:', note: 'too punctuation' },
-  { id: 'ring', label: 'ring:', note: 'looks like a button' },
-  { id: 'full-stop', label: 'visible.full stop:', note: 'tiny online' },
-  { id: 'vdot', label: 'Vdot + V:', note: 'our logomark!' },
-  { id: 'dot-trail', label: 'dot trail:', note: 'too busy' },
-  { id: 'final', label: 'final concept!', note: '', highlight: true },
+  { id: "flat-dot", label: "flat dot:", note: "too punctuation" },
+  { id: "ring", label: "ring:", note: "looks like a button" },
+  { id: "full-stop", label: "visible.full stop:", note: "tiny online" },
+  { id: "vdot", label: "Vdot + V:", note: "our logomark!" },
+  { id: "dot-trail", label: "dot trail:", note: "too busy" },
+  { id: "final", label: "final concept!", note: "", highlight: true },
 ] as const;
 
 const FINAL_MOCKUP_SLOTS = [
-  'tote bag / merch',
-  'social post',
-  'website / digital ad',
+  "tote bag / merch",
+  "social post",
+  "website / digital ad",
 ] as const;
 
 const IMPACT_STATS = [
   {
-    id: 'system',
-    metric: '1',
-    title: 'system, everywhere',
-    body: 'Same dot, gradient and voice on print and on screen.',
+    id: "system",
+    metric: "1",
+    title: "system, everywhere",
+    body: "Same dot, gradient and voice on print and on screen.",
   },
   {
-    id: 'layouts',
-    metric: '∞',
-    title: 'layouts',
-    body: 'A gradient adapts to any size, post or banner.',
+    id: "layouts",
+    metric: "∞",
+    title: "layouts",
+    body: "A gradient adapts to any size, post or banner.",
   },
   {
-    id: 'spot',
-    metric: 'orb',
-    title: 'spot it mid-scroll',
-    body: 'A glowing ball stands out in a busy feed.',
+    id: "spot",
+    metric: "orb",
+    title: "spot it mid-scroll",
+    body: "A glowing ball stands out in a busy feed.",
   },
 ] as const;
 
 const LEARNED_ITEMS = [
-  'Small ideas carry the most. One dot, a few colors, a reason for each, beat a hundred clever tricks.',
-  'Design for the smallest screen first. If it works as an avatar, it works everywhere.',
-  'If a joke explains itself in half a second, keep it.',
+  "Small ideas carry the most. One dot, a few colors, a reason for each, beat a hundred clever tricks.",
+  "Design for the smallest screen first. If it works as an avatar, it works everywhere.",
+  "If a joke explains itself in half a second, keep it.",
 ] as const;
 
 const NEXT_UP_ITEMS = [
   {
-    title: 'Make the ball move',
-    body: 'Bounce, load, glow. Motion for the online world.',
+    title: "Make the ball move",
+    body: "Bounce, load, glow. Motion for the online world.",
   },
   {
-    title: 'Social templates',
-    body: 'Ready-made posts so the system is easy for the whole team.',
+    title: "Social templates",
+    body: "Ready-made posts so the system is easy for the whole team.",
   },
   {
-    title: 'Take it online, fully',
-    body: 'Move our offline systems and strategies onto digital channels.',
+    title: "Take it online, fully",
+    body: "Move our offline systems and strategies onto digital channels.",
   },
 ] as const;
 
 function ConceptPreview({ id }: { readonly id: string }) {
   switch (id) {
-    case 'flat-dot':
+    case "flat-dot":
       return <span className="h-9 w-9 rounded-full bg-[#F48A3C]" />;
-    case 'ring':
+    case "ring":
       return (
         <span className="h-9 w-9 rounded-full border-4 border-[#F48A3C]" />
       );
-    case 'full-stop':
+    case "full-stop":
       return (
         <span className="font-[family-name:var(--font-outfit),sans-serif] text-lg font-bold tracking-tight text-[#111111]">
           visible.
         </span>
       );
-    case 'vdot':
+    case "vdot":
       return (
         <div className="relative flex h-11 w-11 items-center justify-center rounded-xl bg-[#111111] font-[family-name:var(--font-outfit),sans-serif] text-xl font-bold text-white">
           V
           <span className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full bg-[radial-gradient(circle_at_30%_30%,#FFBC5A,#E4572E,#4B1A5E)]" />
         </div>
       );
-    case 'dot-trail':
+    case "dot-trail":
       return (
         <div className="flex items-center gap-1.5">
-          {(['h-6 w-6', 'h-5 w-5', 'h-4 w-4', 'h-3 w-3', 'h-2 w-2'] as const).map(
-            (size) => (
-              <span
-                key={size}
-                className={`${size} rounded-full bg-[radial-gradient(circle_at_30%_30%,#FFBC5A,#E4572E,#4B1A5E)]`}
-              />
-            ),
-          )}
+          {(
+            ["h-6 w-6", "h-5 w-5", "h-4 w-4", "h-3 w-3", "h-2 w-2"] as const
+          ).map((size) => (
+            <span
+              key={size}
+              className={`${size} rounded-full bg-[radial-gradient(circle_at_30%_30%,#FFBC5A,#E4572E,#4B1A5E)]`}
+            />
+          ))}
         </div>
       );
-    case 'final':
+    case "final":
     default:
       return (
         <span className="h-12 w-12 rounded-full bg-[radial-gradient(circle_at_30%_30%,#FFBC5A_0%,#E4572E_58%,#4B1A5E_100%)] shadow-md" />
@@ -242,55 +242,29 @@ function ConceptPreview({ id }: { readonly id: string }) {
 }
 
 const SWATCHES = [
-  { name: 'Yellow', hex: '#FFBC5A' },
-  { name: 'Orange', hex: '#F48A3C' },
-  { name: 'Maroon', hex: '#B32A05' },
-  { name: 'Purple', hex: '#2E1259' },
+  { name: "Yellow", hex: "#FFBC5A" },
+  { name: "Orange", hex: "#F48A3C" },
+  { name: "Maroon", hex: "#B32A05" },
+  { name: "Purple", hex: "#2E1259" },
 ] as const;
 
 const VOICE_PILLS = [
-  { label: 'Confident', className: 'bg-[#111111] text-white' },
-  { label: 'Resourceful', className: 'bg-[#F48A3C] text-[#111111]' },
-  { label: 'Straightforward', className: 'bg-[#B32A05] text-white' },
+  { label: "Confident", className: "bg-[#111111] text-white" },
+  { label: "Resourceful", className: "bg-[#F48A3C] text-[#111111]" },
+  { label: "Straightforward", className: "bg-[#B32A05] text-white" },
 ] as const;
 
 function StageVisual({ num }: { readonly num: number }) {
   switch (num) {
     case 1:
       return (
-        <div className="box-border flex h-full min-h-[220px] w-full items-center justify-center bg-[#FDE9CE] p-6">
-          <div className="box-border w-full max-w-[340px] rounded-xl border border-[#E6D9C5] bg-[#FAF6EE] p-4 shadow-sm">
-            <div className="flex items-center justify-between text-[10px] text-[#5A5268]">
-              <span className="italic">Dot Visible</span>
-              <span>early mark explorations</span>
-            </div>
-            <div className="mt-3 grid grid-cols-3 gap-3 text-center font-[family-name:var(--font-outfit),sans-serif] font-bold text-[#1A1625]">
-              <div className="flex items-center justify-center gap-1 rounded-lg border border-dashed border-[#D8CBB8] py-2 text-sm">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#1A1625]" />
-                <span>visible</span>
-              </div>
-              <div className="flex items-center justify-center gap-1 rounded-lg border border-dashed border-[#D8CBB8] py-2 text-sm">
-                <span className="h-3.5 w-3.5 rounded-full border-2 border-[#1A1625]" />
-                <span>visible</span>
-              </div>
-              <div className="flex items-center justify-center gap-1 rounded-lg border border-dashed border-[#D8CBB8] py-2 text-sm">
-                <span className="h-2 w-2 rounded-full bg-[#E8893A]" />
-                <span>visible</span>
-              </div>
-              <div className="flex items-center justify-center gap-1 rounded-lg border border-dashed border-[#D8CBB8] py-2 text-xs">
-                <span className="h-3 w-3 rounded-full bg-[#1A1625] opacity-70" />
-                <span>dot visible</span>
-              </div>
-              <div className="flex items-center justify-center gap-1 rounded-lg border border-[#E8893A] bg-[#FDE9CE]/60 py-2 text-sm">
-                <span className="h-3 w-3 rounded-full bg-[linear-gradient(135deg,#F6B04F,#E4572E,#4B1A5E)]" />
-                <span>visible</span>
-              </div>
-              <div className="flex items-center justify-center gap-1 rounded-lg border border-dashed border-[#D8CBB8] py-2 text-sm">
-                <span className="h-3 w-1.5 rounded-l-full bg-[#1A1625]" />
-                <span>visible</span>
-              </div>
-            </div>
-          </div>
+        <div className="w-full h-full relative ">
+          <Image
+            src={`/pencildrawing.jpeg`}
+            alt="pencil_logo_drawing"
+            fill
+            sizes="50vw"
+          />
         </div>
       );
     case 2:
@@ -302,11 +276,51 @@ function StageVisual({ num }: { readonly num: number }) {
               className="h-full w-full"
               aria-hidden="true"
             >
-              <line x1="60" y1="6" x2="60" y2="114" stroke="#E6D9C5" strokeWidth="1" strokeDasharray="3 3" />
-              <line x1="6" y1="60" x2="114" y2="60" stroke="#E6D9C5" strokeWidth="1" strokeDasharray="3 3" />
-              <rect x="26" y="26" width="68" height="68" fill="none" stroke="#F48A3C" strokeWidth="0.75" strokeOpacity="0.45" />
-              <circle cx="60" cy="60" r="34" fill="#FDE9CE" stroke="#E8893A" strokeWidth="1.5" />
-              <line x1="60" y1="60" x2="84" y2="36" stroke="#E8893A" strokeWidth="1" strokeDasharray="2 2" />
+              <line
+                x1="60"
+                y1="6"
+                x2="60"
+                y2="114"
+                stroke="#E6D9C5"
+                strokeWidth="1"
+                strokeDasharray="3 3"
+              />
+              <line
+                x1="6"
+                y1="60"
+                x2="114"
+                y2="60"
+                stroke="#E6D9C5"
+                strokeWidth="1"
+                strokeDasharray="3 3"
+              />
+              <rect
+                x="26"
+                y="26"
+                width="68"
+                height="68"
+                fill="none"
+                stroke="#F48A3C"
+                strokeWidth="0.75"
+                strokeOpacity="0.45"
+              />
+              <circle
+                cx="60"
+                cy="60"
+                r="34"
+                fill="#FDE9CE"
+                stroke="#E8893A"
+                strokeWidth="1.5"
+              />
+              <line
+                x1="60"
+                y1="60"
+                x2="84"
+                y2="36"
+                stroke="#E8893A"
+                strokeWidth="1"
+                strokeDasharray="2 2"
+              />
               <circle cx="60" cy="60" r="2" fill="#E8893A" />
             </svg>
           </div>
@@ -522,7 +536,7 @@ export default function DotVisibleCaseStudy() {
         <Reveal delay={200}>
           <p className="mt-4 max-w-[36rem] text-sm md:text-base leading-relaxed text-[#5A5268]">
             Dot Visible helps brands get seen, from cinema screens to digital.
-            Its home turf was{' '}
+            Its home turf was{" "}
             <strong className="font-bold text-[#1A1625]">offline</strong>. The
             goal: bring everything online.
           </p>
@@ -556,7 +570,7 @@ export default function DotVisibleCaseStudy() {
               src={CONTEXT_IMAGE.src}
               alt={CONTEXT_IMAGE.alt}
               fill
-              quality={85}
+              quality={100}
               sizes="(min-width: 1280px) 1134px, 100vw"
               className="object-cover"
             />
@@ -614,6 +628,15 @@ export default function DotVisibleCaseStudy() {
             </div>
           </Reveal>
         </PageContainer>
+        <div className="w-full h-40 relative mt-10">
+          <Image
+            src={`/assets_dotvisible.svg`}
+            alt={"dotvisible_logo"}
+            fill
+            quality={100}
+            sizes="(min-width: 1280px) 1134px, 100vw"
+          />
+        </div>
       </section>
 
       {/* 5. SECTION 03: KEY STAGES */}
@@ -652,7 +675,7 @@ export default function DotVisibleCaseStudy() {
             const textBlock = (
               <div
                 className={`box-border flex flex-col justify-center ${
-                  stage.carded ? 'p-6 md:p-8' : 'py-4 md:px-4'
+                  stage.carded ? "p-6 md:p-8" : "py-4 md:px-4"
                 }`}
               >
                 <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#F48A3C] font-[family-name:var(--font-outfit),sans-serif] text-sm font-bold text-white">
@@ -664,13 +687,13 @@ export default function DotVisibleCaseStudy() {
                 <p className="mt-3 text-sm leading-relaxed text-[#5A5268]">
                   <strong className="font-semibold text-[#E8893A]">
                     Psychology.
-                  </strong>{' '}
+                  </strong>{" "}
                   {stage.psychology}
                 </p>
                 <p className="mt-3 text-sm leading-relaxed text-[#5A5268]">
                   <strong className="font-semibold text-[#E8893A]">
                     Strategy.
-                  </strong>{' '}
+                  </strong>{" "}
                   {stage.strategy}
                 </p>
               </div>
@@ -679,7 +702,7 @@ export default function DotVisibleCaseStudy() {
             const visualBlock = (
               <div
                 className={
-                  stage.visualSide === 'right' ? 'md:order-2' : 'md:order-1'
+                  stage.visualSide === "right" ? "md:order-2" : "md:order-1"
                 }
               >
                 <StageVisual num={stage.num} />
@@ -689,7 +712,7 @@ export default function DotVisibleCaseStudy() {
             const orderedText = (
               <div
                 className={
-                  stage.visualSide === 'right' ? 'md:order-1' : 'md:order-2'
+                  stage.visualSide === "right" ? "md:order-1" : "md:order-2"
                 }
               >
                 {textBlock}
@@ -701,8 +724,8 @@ export default function DotVisibleCaseStudy() {
                 <div
                   className={
                     stage.carded
-                      ? 'box-border grid grid-cols-1 overflow-hidden rounded-3xl border border-[#E6D9C5] bg-white md:grid-cols-2'
-                      : 'box-border grid grid-cols-1 items-center gap-6 md:grid-cols-2 md:gap-10'
+                      ? "box-border grid grid-cols-1 overflow-hidden rounded-3xl border border-[#E6D9C5] bg-white md:grid-cols-2"
+                      : "box-border grid grid-cols-1 items-center gap-6 md:grid-cols-2 md:gap-10"
                   }
                 >
                   {visualBlock}
@@ -722,38 +745,13 @@ export default function DotVisibleCaseStudy() {
           </Reveal>
 
           <Reveal delay={120}>
-            <div className="mt-6 box-border overflow-hidden rounded-2xl border border-[#2C2C2C] bg-[#262626] p-4 md:p-6 text-white/80">
-              <div className="flex items-center justify-between border-b border-white/10 pb-3 text-[11px] text-white/50">
-                <span>Logo v1.ai · RGB/Preview</span>
-                <span>Layer 1 · Vector Explorations</span>
-              </div>
-              <div className="relative mt-4 flex min-h-[220px] flex-wrap items-center justify-center gap-6 rounded-lg bg-[#323232] p-6">
-                <div className="flex flex-col items-start gap-2 text-xs text-white/70">
-                  <span className="font-[family-name:var(--font-outfit),sans-serif] text-base font-bold text-white">
-                    Visible
-                  </span>
-                  <span className="font-[family-name:var(--font-outfit),sans-serif] text-sm text-white/80">
-                    ● visible
-                  </span>
-                  <span className="text-[11px] text-white/50">collision</span>
-                </div>
-                <div className="box-border flex h-28 w-28 flex-col items-center justify-center gap-1.5 bg-white p-3 text-[#111111] shadow-md">
-                  <span className="font-[family-name:var(--font-outfit),sans-serif] text-xs font-bold">
-                    <span className="text-[#E8893A]">●</span>visible
-                  </span>
-                  <span className="font-[family-name:var(--font-outfit),sans-serif] text-xs font-bold">
-                    <span className="text-[#4B1A5E]">●</span>visible
-                  </span>
-                </div>
-                <div className="flex flex-col items-start gap-2">
-                  <span className="font-[family-name:var(--font-outfit),sans-serif] text-2xl font-bold text-white">
-                    <span className="text-[#E8893A]">●</span>Visible
-                  </span>
-                  <span className="font-[family-name:var(--font-outfit),sans-serif] text-xl font-bold text-white/90">
-                    <span className="text-[#E4572E]">V</span>isible
-                  </span>
-                </div>
-              </div>
+            <div className="w-full h-120 relative">
+              <Image
+                src={`/dotvraw.png`}
+                alt="dotvisibleImg"
+                fill
+                sizes="80vw"
+              />
             </div>
           </Reveal>
 
@@ -764,8 +762,8 @@ export default function DotVisibleCaseStudy() {
                   key={item.id}
                   className={`box-border rounded-2xl bg-white p-3 ${
                     item.highlight
-                      ? 'border-2 border-[#E8893A]'
-                      : 'border border-[#E6D9C5]'
+                      ? "border-2 border-[#E8893A]"
+                      : "border border-[#E6D9C5]"
                   }`}
                 >
                   <div className="flex h-28 w-full items-center justify-center rounded-xl bg-[#FDE9CE]">
@@ -774,11 +772,11 @@ export default function DotVisibleCaseStudy() {
                   <p className="mt-2.5 text-xs text-[#5A5268]">
                     <strong
                       className={`font-semibold ${
-                        item.highlight ? 'text-[#E8893A]' : 'text-[#1A1625]'
+                        item.highlight ? "text-[#E8893A]" : "text-[#1A1625]"
                       }`}
                     >
                       {item.label}
-                    </strong>{' '}
+                    </strong>{" "}
                     {item.note}
                   </p>
                 </div>
@@ -841,20 +839,24 @@ export default function DotVisibleCaseStudy() {
         <Reveal delay={160}>
           <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
             <div className="box-border flex min-h-[260px] items-center justify-center rounded-3xl bg-[#0B0912] p-8 md:col-span-2">
-              <div className="flex items-baseline gap-2">
-                <span className="h-7 w-7 rounded-full bg-[radial-gradient(circle_at_30%_30%,#FFBC5A_0%,#E4572E_55%,#4B1A5E_100%)]" />
-                <span className="font-[family-name:var(--font-outfit),sans-serif] text-5xl md:text-6xl font-bold tracking-tight text-[#FDF7EC]">
-                  visible
-                </span>
+              <div className="w-full h-full flex justify-center items-center">
+                <Image
+                  src={`/assets_dotvisible.svg`}
+                  alt="dotvisibleLogo"
+                  width={500}
+                  height={60}
+                />
               </div>
             </div>
 
             <div className="box-border flex min-h-[260px] items-center justify-center rounded-3xl bg-[#FDE9CE] p-8">
-              <div className="flex items-baseline gap-1.5">
-                <span className="h-6 w-6 rounded-full bg-[radial-gradient(circle_at_30%_30%,#FFBC5A_0%,#E4572E_55%,#4B1A5E_100%)]" />
-                <span className="font-[family-name:var(--font-outfit),sans-serif] text-6xl font-bold tracking-tight text-[#111111]">
-                  V
-                </span>
+              <div className="w-full h-full flex justify-center items-center">
+                <Image
+                  src={`/Asset2DV.svg`}
+                  alt="dotvisibleLogo"
+                  width={500}
+                  height={60}
+                />
               </div>
             </div>
           </div>
@@ -862,17 +864,30 @@ export default function DotVisibleCaseStudy() {
 
         <Reveal delay={220}>
           <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
-            {FINAL_MOCKUP_SLOTS.map((slot) => (
-              <div
-                key={slot}
-                className="box-border flex min-h-[200px] flex-col items-center justify-center rounded-3xl border border-dashed border-[#E8893A]/70 bg-[#FDE9CE]/80 p-6 text-center"
-              >
-                <span className="text-xs font-semibold text-[#B32A05]">
-                  mockup space
-                </span>
-                <span className="mt-1 text-xs text-[#5A5268]">{slot}</span>
-              </div>
-            ))}
+            <div className="w-full h-60 relative overflow-hidden rounded-2xl">
+              <Image
+                src={`/32cf879e-a695-4205-a5f8-a0a2f6b21428.png`}
+                alt="dotvisibleLogo"
+                fill
+                sizes="50vw"
+              />
+            </div>
+            <div className="w-full h-60 relative overflow-hidden rounded-2xl">
+              <Image
+                src={`/bag.png`}
+                alt="dotvisibleLogo"
+                fill
+                sizes="50vw"
+              />
+            </div>
+            <div className="w-full h-60 relative overflow-hidden rounded-2xl">
+              <Image
+                src={`/64f57942-5c71-4565-9b20-cbbd51146a07.png`}
+                alt="dotvisibleLogo"
+                fill
+                sizes="50vw"
+              />
+            </div>
           </div>
         </Reveal>
 
@@ -927,7 +942,7 @@ export default function DotVisibleCaseStudy() {
                   className="box-border flex flex-col justify-between rounded-2xl bg-[#32145E] p-6"
                 >
                   <div>
-                    {stat.metric === 'orb' ? (
+                    {stat.metric === "orb" ? (
                       <div className="h-10 w-10 rounded-full bg-[radial-gradient(circle_at_30%_30%,#FFBC5A_0%,#E4572E_60%,#4B1A5E_100%)]" />
                     ) : (
                       <span className="font-[family-name:var(--font-outfit),sans-serif] text-4xl font-bold leading-none text-[#F48A3C]">

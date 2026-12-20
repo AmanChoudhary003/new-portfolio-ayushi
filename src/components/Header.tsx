@@ -56,7 +56,7 @@ const CASE_STUDY_ITEMS: readonly ServiceItem[] = [
   {
     title: "Designer to God",
     desc: "Speculative UX case study",
-    href: "/casestudy/designer-to-god",
+    href: "/casestudy/design-application-to-god",
   },
 ] as const;
 
@@ -478,6 +478,16 @@ export default function Header() {
                   role="region"
                   aria-label="Case Studies menu"
                 >
+                  <Link
+                    href="/casestudies"
+                    className={`navbar-dropdown-link navbar-dropdown-overview clickable ${
+                      pathname === "/casestudies" ? "active" : ""
+                    }`}
+                    onClick={() => setCaseStudiesOpen(false)}
+                  >
+                    <span className="dropdown-link-title">Casestudies</span>
+                    <span className="dropdown-link-desc">All Casestudies</span>
+                  </Link>
                   <ul
                     className="navbar-dropdown-subgroup"
                     role="group"

@@ -29,7 +29,7 @@ const HERO_STATS: readonly HeroStat[] = [
   { value: '100k', label: 'beats a day' },
 ] as const;
 
-export default function DesignerToGodPage() {
+export default function DesignApplicationToGod() {
   return (
     <main className="box-border w-full overflow-x-clip bg-[#FAF6F2]">
       <section
